@@ -13,7 +13,7 @@
 - **Pin a moment to a beat/frame (`clip.speed_curve.pin`)**:
   Pass `local_time` (clip-local source moment) and `target_time` (absolute timeline time) plus optional `ripple`. Stretches the portion before the pin and shifts the remainder.
 - **Saved Auto Velocity curves** can be edited or reset with `clip.speed_curve.set`.
-- **Known limitations**: source-timed captions, clip analysis/tracking, pitch-preserving curve audio, and OTIO/FCPXML interchange are unsupported on speed-curve clips. Remove retimed audio fades before splitting/trimming through them.
+- **Known limitations**: source-timed captions, reframe, deflicker, pitch-preserving curve audio, and OTIO/FCPXML interchange are unsupported on speed-curve clips. Remove retimed audio fades before splitting/trimming through them.
 
 ## Clip Analysis & Stabilization
 

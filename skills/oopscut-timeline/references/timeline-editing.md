@@ -13,7 +13,16 @@ Avoid repeatedly fetching full `project_get` snapshots on large timelines:
 
 ## Moving, Trimming, Slipping & Rippling
 
+- For reordering an existing clip on its video track, check `timeline.insert.clip`. For closing a gap before a clip or all gaps on a video track, check `timeline.close.gaps`. Both move linked media. Simulate and verify which independent layers stay in place.
 - **Track insertion**: `track.add` and `audio.track.add` accept `insert_index` (zero-based). The editor allows up to 12 video tracks. Use the track's ID when moving or inserting clips in the same batch.
+- **Mixed selection (`timeline.items.move` → `timeline_items_move`)**
+  For a three-second intro at 25 fps, use the following command inside the envelope. Include each `video`, `audio`, `graphic`, `caption` or `adjustment` you want to shift. Leave independent music out to keep it at zero. Linked A/V partners follow once, even when selected explicitly. The 500-item batch limit includes linked partners. Local animation keys, clicks and word offsets keep their timing. Use a negative delta to move earlier. Locked audio, negative starts and invalid final overlaps reject the batch.
+
+  ```json
+  {"type":"timeline_items_move","version":1,
+   "items":[{"kind":"video","id":"host"},{"kind":"graphic","id":"panel"},{"kind":"caption","id":"line"}],
+   "timeline_delta":{"value":"75","rate":{"num":25,"den":1}}}
+  ```
 - **Multi-clip move (`timeline.clips.move` → `timeline_clips_move`)**:
   Pass `video_clip_ids` and `audio_clip_ids` separately (empty array for unused kind), a signed exact `timeline_delta`, and optional `track_moves` (`[{clip_id, track_id}]`). Use zero delta for a track-only move. To create a track and move clips into it atomically, place `track.add` / `audio.track.add` before `timeline.clips.move` in the same batch.
 - **Trim (`clip.trim` / `audio.clip.trim`)**:

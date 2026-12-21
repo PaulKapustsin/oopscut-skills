@@ -13,7 +13,7 @@
 - **Audio effects (`effect.audio.set` / `effect.audio.delete`)**:
   Pass `audio_clip_ids` (video or audio clip IDs) for per-clip effects, or `[]` for whole-mix master effects. Includes `low_pass` (`amount` `0..1` maps logarithmically 20 kHz → 400 Hz; `0` bypasses). Discover all kinds via `effects_list`.
 - **Extract audio from video (`media_extract_audio`)**:
-  Service operation taking `project_id`, `expected_revision`, `idempotency_key`, `source_asset_id`, and `display_name` ending in `.wav` (512 MiB limit). Creates a separate WAV library asset without altering existing clips.
+  Service operation taking `project_id`, `expected_revision`, `idempotency_key`, `source_asset_id`, and `display_name` ending in `.wav` (512 MiB limit). Creates a separate WAV library asset without altering existing clips. Supports `async_mode: true` and automatically promotes to a pollable `job_id` (`job_get` / `job_cancel`) if it exceeds `wait_ms` (default 15 s).
 
 ## Beat / Peak Analysis & Audio Preview
 
@@ -33,9 +33,9 @@
 ## Local Whisper Transcription & Captions
 
 - **`transcript_generate`**:
-  Transcribes an approved media asset locally with Whisper and publishes a transcript disclosure artifact (fetch text via `disclosure_get`). Optional `language` hint.
+  Transcribes an approved media asset locally with Whisper and publishes a transcript disclosure artifact. Optional `language` hint, plus `async_mode: true` / `wait_ms` (automatically promotes to a `job_id` if transcription takes longer than `wait_ms` — poll `job_get`). Read the transcript via `disclosure_get` using `segment_offset` / `segment_limit` (default 50) and optional `include_words: true`.
 - **`export_transcript_generate`**:
-  Transcribes a completed export job's audio.
+  Transcribes a completed export job's audio (also supports `async_mode` / `wait_ms` → `job_get`).
 - **`transcript_suggestions`**:
   Suggests gaps in speech from a transcript `artifact_id` given `min_gap` (`ExactTime`). Check the complete A/V take before cutting a gap.
 - **Captions**:
